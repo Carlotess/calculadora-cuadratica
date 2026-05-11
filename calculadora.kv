@@ -1,0 +1,97 @@
+<CalculadoraCuadratica>:
+    orientation: "vertical"
+    padding: 20
+    spacing: 15
+    
+    inputA: input_a
+    inputB: input_b
+    inputC: input_c
+    resultado_label: resultado_texto
+    grafico_widget: widget_grafico
+
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_y: 0.1
+        spacing: 5
+        
+        Label:
+            text: "CALCULADORA CUADRÁTICA"
+            font_size: "28sp"
+            bold: True
+            color: 0.2, 0.6, 1, 1
+            size_hint_y: 0.6
+        
+        Label:
+            text: "ax² + bx + c = 0"
+            font_size: "16sp"
+            color: 0.5, 0.5, 0.5, 1
+            size_hint_y: 0.4
+
+    GridLayout:
+        cols: 3
+        spacing: 10
+        size_hint_y: 0.15
+        padding: [0, 10, 0, 10]
+        
+        TextInput:
+            id: input_a
+            hint_text: "Coeficiente a"
+            multiline: False
+            input_filter: "float"
+            background_color: 0.95, 0.95, 0.95, 1
+            font_size: "16sp"
+            padding: [10, 10, 10, 10]
+        
+        TextInput:
+            id: input_b
+            hint_text: "Coeficiente b"
+            multiline: False
+            input_filter: "float"
+            background_color: 0.95, 0.95, 0.95, 1
+            font_size: "16sp"
+            padding: [10, 10, 10, 10]
+        
+        TextInput:
+            id: input_c
+            hint_text: "Coeficiente c"
+            multiline: False
+            input_filter: "float"
+            background_color: 0.95, 0.95, 0.95, 1
+            font_size: "16sp"
+            padding: [10, 10, 10, 10]
+
+    Button:
+        text: "CALCULAR RAÍCES"
+        size_hint_y: 0.1
+        background_color: 0.2, 0.6, 1, 1
+        color: 1, 1, 1, 1
+        font_size: "18sp"
+        bold: True
+        on_press: root.calcular()
+        
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.1, 0.1, 0.05
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [10]
+
+    ScrollView:
+        size_hint_y: 0.15
+        do_scroll_x: False
+        
+        Label:
+            id: resultado_texto
+            text: "Ingrese los coeficientes\ny presione calcular"
+            font_size: "16sp"
+            color: 0.3, 0.3, 0.3, 1
+            markup: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1]
+
+    GraficoWidget:
+        id: widget_grafico
